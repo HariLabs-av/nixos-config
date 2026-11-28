@@ -1,0 +1,87 @@
+Got it, bro. You mean the **full TPM2 enrollment bound to Secure Boot/PCR 7**, the same setup we used for your NixOS encrypted root and swap—not just basic TPM enrollment.
+
+Your root and swap are LUKS-encrypted, and your setup uses Secure Boot with custom keys via `sbctl`/Lanzaboote.
+
+## **1. Enroll TPM2 with Secure Boot binding (PCR 7)**
+
+Run these commands:
+
+```
+sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/e05ae5c6-86d5-4bbf-a9f2-dc97e38050e8
+```
+
+**Root enrollment** (UUID above is your LUKS root):
+
+```
+sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/e05ae5c6-86d5-4bbf-a9f2-dc97e38050e8
+```
+
+**Swap enrollment** (your encrypted swap UUID):
+
+```
+sudo systemd-cryptenroll --tpm2-device=auto --tpm2-pcrs=7 /dev/disk/by-uuid/b7c3d97a-c824-4ec9-b16b-1b2646db98b6
+```
+
+## **2. Verify TPM enrollment for both**
+
+```
+sudo systemd-cryptenroll /dev/disk/by-uuid/e05ae5c6-86d5-4bbf-a9f2-dc97e38050e8
+sudo systemd-cryptenroll /dev/disk/by-uuid/b7c3d97a-c824-4ec9-b16b-1b2646db98b6
+```
+
+You should see a TPM2 token enrolled, ideally with PCR 7 binding.
+
+## **3. Verify Secure Boot**
+
+```
+sudo sbctl status
+```
+
+You should see:
+
+- `Secure Boot: enabled`
+- `Setup Mode: disabled`
+- Your custom keys enrolled
+- Microsoft keys retained if you chose to retain them
+
+Also verify kernel/boot status:
+
+```
+bootctl status
+```
+
+## **4. Check LUKS recovery key slots**
+
+```
+sudo cryptsetup luksDump /dev/disk/by-uuid/e05ae5c6-86d5-4bbf-a9f2-dc97e38050e8
+sudo cryptsetup luksDump /dev/disk/by-uuid/b7c3d97a-c824-4ec9-b16b-1b2646db98b6
+```
+
+Make sure each volume retains a working passphrase slot. **Do not delete your existing password keyslots**—they are your recovery route if TPM unlocking fails.
+
+## **5. Verify everything in one go**
+
+```
+echo "===== SECURE BOOT ====="
+sudo sbctl status
+
+echo "===== ROOT TPM ====="
+sudo systemd-cryptenroll /dev/disk/by-uuid/e05ae5c6-86d5-4bbf-a9f2-dc97e38050e8
+
+echo "===== SWAP TPM ====="
+sudo systemd-cryptenroll /dev/disk/by-uuid/b7c3d97a-c824-4ec9-b16b-1b2646db98b6
+
+echo "===== ROOT LUKS ====="
+sudo cryptsetup luksDump /dev/disk/by-uuid/e05ae5c6-86d5-4bbf-a9f2-dc97e38050e8
+
+echo "===== SWAP LUKS ====="
+sudo cryptsetup luksDump /dev/disk/by-uuid/b7c3d97a-c824-4ec9-b16b-1b2646db98b6
+```
+
+**PCR 7** is the Secure Boot policy measurement commonly used for TPM unlocking. Binding to it allows TPM unlock to depend on the Secure Boot state, while your LUKS passphrase remains the fallback.
+
+If you want, I can also give you the exact NixOS `security.nix` configuration to keep both root and swap TPM enrollment, Plymouth unlock, and Secure Boot configuration reproducible across rebuilds.
+
+for enrollment of recovery passphrase :
+sudo cryptsetup luksAddKey /dev/disk/by-uuid/e05ae5c6-86d5-4bbf-a9f2-dc97e38050e8
+sudo cryptsetup luksAddKey /dev/disk/by-uuid/b7c3d97a-c824-4ec9-b16b-1b2646db98b6
