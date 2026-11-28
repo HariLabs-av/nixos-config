@@ -1,5 +1,5 @@
 
-{ config, pkgs, lib, unstable, ... }:
+{ config, pkgs, lib, unstable, nexnotch, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -8,9 +8,9 @@
     ./security.nix
     ./github.nix
     ./net.nix
-    ./cartouche.nix
     ./tlauncher-sandbox.nix
     ./cloudstream-desktop.nix
+    ./nexnotch.nix
   ];
 
     # Secure Boot / Lanzaboote
