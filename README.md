@@ -74,16 +74,10 @@
 
 ## Desktop screenshots
 
-This section is for showcasing the current desktop and configuration.
-Put images in `assets/screenshots/` and use relative links so they
-render on GitHub.
-
 ### Desktop overview
 
 ![Desktop overview](assets/screenshots/desktop-overview.png)
 
-*Replace this image with a screenshot of the desktop overview or main
-workspace.*
 
 ### Clean desktop
 
@@ -108,15 +102,11 @@ workspace.*
 Add more images as needed, such as terminal styling, tiling layout,
 extension settings, or lock screen:
 
-``` md
+### Terminal
 ![Terminal](assets/screenshots/terminal.png)
-![Tiling layout](assets/screenshots/tiling.png)
-```
 
-**Adding screenshots** 1. Capture the screenshot using your preferred
-screenshot tool. 2. Save it under `assets/screenshots/`. 3. Use
-descriptive filenames (lowercase, hyphen-separated). 4. Commit the image
-and README together.
+### Tiling
+![Tiling layout](assets/screenshots/tiling.png)
 
 ------------------------------------------------------------------------
 
