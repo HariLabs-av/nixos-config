@@ -49,5 +49,6 @@
     unzip
     zip
     mpv
+    pavucontrol
    ];
 }
