@@ -55,6 +55,23 @@
         "type": "github"
       }
     },
+    "nexnotch": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794297370,
+        "narHash": "sha256-Az1KCTAu9nWHg2Daw51I/oDZrqpsHgRhN4glCuy6QJs=",
+        "owner": "Ibrahimss02",
+        "repo": "NexNotch",
+        "rev": "e8577192348f48b5cc954e1dc5fa1ed2919cda4a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Ibrahimss02",
+        "ref": "main",
+        "repo": "NexNotch",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795370043,
@@ -112,6 +129,7 @@
     "root": {
       "inputs": {
         "lanzaboote": "lanzaboote",
+        "nexnotch": "nexnotch",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable"
       }
