@@ -49,6 +49,7 @@
     unzip
     zip
     mpv
+    android-tools
     pavucontrol
    ];
 }
