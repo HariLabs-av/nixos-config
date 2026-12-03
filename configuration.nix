@@ -4,7 +4,6 @@
   imports = [
     ./hardware-configuration.nix
     ./package.nix
-    ./gnome.nix
     ./security.nix
     ./github.nix
     ./net.nix
@@ -53,8 +52,15 @@
   };
 
   # GNOME / GDM
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
+  # Dux Greeter
+  services.displayManager.dux-greeter = {
+    enable = true;
+
+  compositor.name = "niri";
+
+  # Copy your DMS appearance and settings to the greeter
+  configHome = "/home/l-av";
+};
   services.xserver.xkb = {
     layout = "us";
     variant = "";

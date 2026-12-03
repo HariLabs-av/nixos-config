@@ -23,7 +23,6 @@
     cmake
     ninja
     pkg-config
-    glib.dev
 
     # Desktop applications
     resources
@@ -31,14 +30,29 @@
     vlc
     onlyoffice-desktopeditors
     ente-auth
-
+    # GTK applications
+    nautilus
+    gnome-disk-utility
+    baobab
+    loupe
+    papers
+    file-roller
+    gnome-text-editor
+    simple-scan
+    snapshot
+    gnome-characters
+    gnome-font-viewer
+    gnome-logs
+    gvfs
     # CLI utilities
+    alacritty
     ani-cli
     ani-skip
     fastfetch
     wget
     aria2
-
+    papirus-icon-theme
+    bibata-cursors
     # Git
     git
     #joystick 
@@ -51,5 +65,12 @@
     mpv
     android-tools
     pavucontrol
+    # Bitwarden Dankbar dependencies
+    bitwarden-cli
+    jq
+    wl-clipboard
+    libsecret
+    gnome-keyring
+    wtype
    ];
 }

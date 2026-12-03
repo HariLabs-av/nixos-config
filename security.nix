@@ -2,8 +2,6 @@
 
 {
   # TPM2 automatic unlock for the encrypted ROOT filesystem
-  boot.initrd.systemd.enable = true;
-
   boot.initrd.luks.devices."luks-a2c2e4bb-3fcc-48ff-bada-e0033ccb347c" = {
     device = "/dev/disk/by-uuid/a2c2e4bb-3fcc-48ff-bada-e0033ccb347c";
 
