@@ -9,6 +9,7 @@
     ./net.nix
     ./cloudstream-desktop.nix
     ./niri_dms.nix
+    ./sticky.nix
   ];
 
     # Secure Boot / Lanzaboote
@@ -24,7 +25,14 @@
   
   #plymouth
   boot.plymouth.enable = true;
-  #joystick 
+    # Enable Bluetooth
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
+  # Optional: GUI Bluetooth manager (useful alongside DMS)
+  services.blueman.enable = true;
 
 
   # Keep stable kernel initially

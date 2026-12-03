@@ -62,6 +62,7 @@
     power-profiles-daemon
     fwupd
     valent
-    trayscale
+    trayscale  
+    cargo 
    ];
 }
