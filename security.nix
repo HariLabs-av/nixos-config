@@ -1,20 +1,21 @@
-
 { pkgs, ... }:
 
 {
   # TPM2 automatic unlock for the encrypted ROOT filesystem
   boot.initrd.systemd.enable = true;
 
-  boot.initrd.luks.devices."luks-e05ae5c6-86d5-4bbf-a9f2-dc97e38050e8" = {
-    device = "/dev/disk/by-uuid/e05ae5c6-86d5-4bbf-a9f2-dc97e38050e8";
+  boot.initrd.luks.devices."luks-a2c2e4bb-3fcc-48ff-bada-e0033ccb347c" = {
+    device = "/dev/disk/by-uuid/a2c2e4bb-3fcc-48ff-bada-e0033ccb347c";
 
     crypttabExtraOpts = [
       "tpm2-device=auto"
+      "tpm2-pcrs=7"
     ];
   };
-    # TPM2 automatic unlock for encrypted SWAP
-  boot.initrd.luks.devices."luks-b7c3d97a-c824-4ec9-b16b-1b2646db98b6" = {
-    device = "/dev/disk/by-uuid/b7c3d97a-c824-4ec9-b16b-1b2646db98b6";
+
+  # TPM2 automatic unlock for encrypted SWAP
+  boot.initrd.luks.devices."luks-0caa9d90-6631-4746-8d4d-cb967fbe2814" = {
+    device = "/dev/disk/by-uuid/0caa9d90-6631-4746-8d4d-cb967fbe2814";
 
     crypttabExtraOpts = [
       "tpm2-device=auto"
