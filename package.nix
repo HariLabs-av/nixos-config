@@ -72,5 +72,6 @@
     libsecret
     gnome-keyring
     wtype
+    brightnessctl
    ];
 }
