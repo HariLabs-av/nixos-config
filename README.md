@@ -1,8 +1,13 @@
-# NixOS --- Personal System & Command Handbook
+# NixOS --- Niri (DMS) Branch Handbook
 
-> A practical, readable reference for my NixOS machine: configuration,
-> rebuilds, packages, troubleshooting, hardware, security, Git, SSH, and
-> recovery.
+> A practical reference for the Niri + DankMaterialShell (DMS) configuration
+> branch: NixOS configuration, rebuilds, desktop setup, packages,
+> troubleshooting, hardware, security, Git, SSH, and recovery.
+>
+> **Branch scope:** This README belongs to `niri(dms)`. Keep `main` as the
+> independent GNOME configuration branch. The Niri setup is being prepared
+> from this branch; do not assume every desktop component described here is
+> already installed or active.
 >
 > **Screenshots:** This README includes a section to document the
 > desktop configuration visually. Add your screenshots in the repository
@@ -24,12 +29,14 @@
 -   [Secure Boot](#secure-boot)
 -   [TPM2, LUKS, root, and swap](#tpm2-luks-root-and-swap)
 -   [Logs and troubleshooting](#logs-and-troubleshooting)
--   [GNOME and extensions](#gnome-and-extensions)
+-   [Niri and DankMaterialShell](#niri-and-dankmaterialshell)
+-   [GNOME fallback](#gnome-fallback)
 -   [Networking and Tailscale](#networking-and-tailscale)
 -   [Hardware and performance](#hardware-and-performance)
 -   [Bluetooth, audio, and
     peripherals](#bluetooth-audio-and-peripherals)
 -   [Services](#services)
+-   [Branch workflow: `niri(dms)`](#branch-workflow-niridms)
 -   [Git reference](#git-reference)
 -   [SSH and private GitHub
     repositories](#ssh-and-private-github-repositories)
@@ -67,35 +74,36 @@
   Audio                               PipeWire
   -----------------------------------------------------------------------
 
-> Update this table when hardware, desktop, bootloader, or security
-> setup changes.
+> **Branch note:** `/etc/nixos` is intended to track `origin/niri(dms)`.
+> The running desktop may still be GNOME until the Niri configuration is
+> installed and selected. Update this table after the desktop migration.
 
 ------------------------------------------------------------------------
 
-## Desktop screenshots
+## Niri desktop screenshots
 
-### Desktop overview
+### Niri desktop overview
 
-![Desktop overview](assets/screenshots/desktop-overview.png)
+![Desktop overview](assets/screenshots/niri-overview.png)
 
 
-### Clean desktop
+### Clean Niri desktop
 
-![Clean desktop](assets/screenshots/clean-desktop.png)
+![Clean desktop](assets/screenshots/niri-clean-desktop.png)
 
-*Show the panel, dock, wallpaper, and overall theme.*
+*Show the Niri layout, DMS panel/dock, wallpaper, and overall theme.*
 
-### Quick Settings
+### DMS Quick Settings
 
-![Quick Settings](assets/screenshots/quick-settings.png)
+![Quick Settings](assets/screenshots/dms-quick-settings.png)
 
-*Show Quick Settings, networking, audio, and any customizations.*
+*Show DMS Quick Settings, networking, audio, and desktop customizations.*
 
-### Application launcher
+### DMS application launcher
 
-![Application launcher](assets/screenshots/app-launcher.png)
+![Application launcher](assets/screenshots/dms-launcher.png)
 
-*Show the app grid or launcher.*
+*Show the DMS launcher and its search/application workflow.*
 
 ### Optional: additional screenshots
 
@@ -105,8 +113,8 @@ extension settings, or lock screen:
 ### Terminal
 ![Terminal](assets/screenshots/terminal.png)
 
-### Tiling
-![Tiling layout](assets/screenshots/tiling.png)
+### Niri tiling
+![Niri tiling layout](assets/screenshots/niri-tiling.png)
 
 ------------------------------------------------------------------------
 
@@ -230,7 +238,7 @@ ls -lah
 sudo nano /etc/nixos/flake.nix
 sudo nano /etc/nixos/configuration.nix
 sudo nano /etc/nixos/package.nix
-sudo nano /etc/nixos/gnome.nix
+sudo nano /etc/nixos/niri.nix
 sudo nano /etc/nixos/security.nix
 ```
 
@@ -580,44 +588,159 @@ systemctl --failed
 
 ------------------------------------------------------------------------
 
-## GNOME and extensions
+## Niri and DankMaterialShell
+
+> This section documents the intended desktop stack for this branch. The
+> exact module names, package options, and service definitions must match the
+> files currently present in `/etc/nixos`; the commands below are inspection
+> and diagnostic commands, not installation instructions.
+
+### Check the active desktop session
+
+```bash
+echo "$XDG_CURRENT_DESKTOP"
+echo "$XDG_SESSION_TYPE"
+echo "$XDG_SESSION_DESKTOP"
+loginctl show-session "$XDG_SESSION_ID" -p Type -p Desktop -p Name
+```
+
+### Niri version and process
+
+```bash
+niri --version
+pgrep -a niri
+```
+
+### Inspect Niri configuration
+
+```bash
+find ~/.config/niri -maxdepth 3 -type f -print
+```
+
+The main configuration is commonly stored at:
+
+```text
+~/.config/niri/config.kdl
+```
+
+Check the actual path used by this installation before editing it.
+
+### Validate and reload Niri configuration
+
+```bash
+niri validate
+niri msg action reload-config
+```
+
+If the installed Niri version does not support a command or action shown
+above, check its built-in help:
+
+```bash
+niri --help
+niri msg --help
+```
+
+### Inspect Niri outputs and input devices
+
+```bash
+niri msg outputs
+niri msg devices
+```
+
+### Inspect Niri windows and workspaces
+
+```bash
+niri msg windows
+niri msg workspaces
+```
+
+### DankMaterialShell (DMS)
+
+DMS is the desktop shell layer intended to provide the panel, launcher,
+quick settings, notifications, and related desktop UI. Keep its configuration
+and service management reproducible through the NixOS configuration where
+supported; avoid treating manual GUI changes as the source of truth.
+
+Inspect available DMS commands and processes on the installed version:
+
+```bash
+command -v dms
+dms --help
+pgrep -a -i 'dms|quickshell'
+```
+
+The exact executable and service names can vary by DMS packaging/version.
+Discover the actual units before restarting or enabling anything:
+
+```bash
+systemctl --user list-unit-files | grep -i -E 'dms|quickshell'
+systemctl --user --failed
+```
+
+### Login manager
+
+GDM is retained initially as the login manager and can be used to select
+the Niri session. A separate greeter is not required just to run Niri.
+Do not replace the login manager until the alternative has been configured
+and tested from a recoverable session.
+
+### Niri and DMS logs
+
+```bash
+journalctl --user -b --no-pager | grep -i -E 'niri|dms|quickshell'
+journalctl -b --no-pager | grep -i -E 'niri|dms|quickshell'
+```
+
+### Intel graphics and troubleshooting
+
+Check the active GPU and kernel driver:
+
+```bash
+lspci -nnk | grep -A3 -i 'VGA\\|3D\\|Display'
+```
+
+For graphics or rendering problems, collect the Niri/DMS logs, GPU driver
+details, and session type before changing kernel parameters or graphics
+packages. Do not assume that a workaround documented for another compositor
+or distribution applies to this NixOS installation.
+
+---
+
+## GNOME fallback
+
+GNOME remains the fallback desktop while the Niri branch is being prepared.
+Keep the GNOME configuration available until Niri, DMS, login, networking,
+audio, screen locking, and suspend/resume have all been tested.
 
 ### GNOME version
 
-``` bash
+```bash
 gnome-shell --version
 ```
 
 ### Installed and enabled extensions
 
-``` bash
+```bash
 gnome-extensions list
 gnome-extensions list --enabled
 ```
 
 ### Extension details
 
-``` bash
+```bash
 gnome-extensions info EXTENSION_UUID
 ```
 
 ### Enable/disable extension
 
-``` bash
+```bash
 gnome-extensions enable EXTENSION_UUID
 gnome-extensions disable EXTENSION_UUID
-```
-
-### Restart an extension
-
-``` bash
-gnome-extensions disable EXTENSION_UUID
-gnome-extensions enable EXTENSION_UUID
 ```
 
 ### GSettings/dconf inspection
 
-``` bash
+```bash
 gsettings list-schemas
 gsettings list-keys SCHEMA
 gsettings get SCHEMA KEY
@@ -628,11 +751,9 @@ dconf dump /
 
 ### GNOME Shell/extension logs
 
-``` bash
+```bash
 journalctl -b --no-pager | grep -i -E "gnome-shell|extension"
 ```
-
-------------------------------------------------------------------------
 
 ## Networking and Tailscale
 
@@ -834,6 +955,62 @@ systemctl --failed
 ```
 
 ------------------------------------------------------------------------
+
+## Branch workflow: `niri(dms)`
+
+This repository uses separate branches for the desktop configurations:
+
+- `main` — the GNOME configuration; leave it unchanged while working on Niri.
+- `niri(dms)` — the Niri + DMS configuration branch.
+
+Use the existing `/etc/nixos` working directory. Do not create a second
+configuration directory just to switch branches.
+
+### Confirm the current branch and remote
+
+```bash
+cd /etc/nixos
+git status --short --branch
+git branch -vv
+git remote -v
+```
+
+### Switch to the Niri branch
+
+Only switch after committing or safely stashing any work in progress:
+
+```bash
+git switch 'niri(dms)'
+```
+
+### Review changes before committing
+
+```bash
+git status
+git diff
+git diff --staged
+```
+
+### Commit and push the Niri branch
+
+```bash
+git add .
+git commit -m "Describe Niri configuration change"
+git push -u origin 'niri(dms)'
+```
+
+### Confirm that `main` remains untouched
+
+```bash
+git branch --show-current
+git log --oneline --decorate -5
+git status
+```
+
+Do not use `git push --force` as a routine fix. If a push is rejected,
+inspect the remote and local history before choosing how to reconcile them.
+
+---
 
 ## Git reference
 
@@ -1043,5 +1220,7 @@ ssh -G github.com | grep -E 'hostname|user|identityfile|identitiesonly'
 
 ------------------------------------------------------------------------
 
-*This is a living handbook. Update it as the NixOS configuration,
-hardware, desktop, and security setup evolve.*
+*This is the handbook for the `niri(dms)` branch. Update it as the NixOS
+configuration, Niri/DMS desktop, hardware, and security setup evolve.
+Keep GNOME-specific documentation in sync with the fallback configuration
+and keep the `main` branch independent.*
