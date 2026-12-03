@@ -1,18 +1,4 @@
 # NixOS --- Niri (DMS) Branch Handbook
-
-> A practical reference for the Niri + DankMaterialShell (DMS) configuration
-> branch: NixOS configuration, rebuilds, desktop setup, packages,
-> troubleshooting, hardware, security, Git, SSH, and recovery.
->
-> **Branch scope:** This README belongs to `niri(dms)`. Keep `main` as the
-> independent GNOME configuration branch. The Niri setup is being prepared
-> from this branch; do not assume every desktop component described here is
-> already installed or active.
->
-> **Screenshots:** This README includes a section to document the
-> desktop configuration visually. Add your screenshots in the repository
-> (suggested `assets/screenshots/`) and link them below.
-
 ------------------------------------------------------------------------
 
 ## Contents
