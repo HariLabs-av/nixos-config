@@ -1,37 +1,27 @@
+
 {
-  description = "NixOS laptop configuration - stable system, unstable applications";
+  description = "NixOS laptop configuration - unstable system with Niri and DMS";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Active system package set and NixOS modules
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    # Retained for possible future use
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
 
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # Add this:
-    nexnotch = {
-      url = "github:Ibrahimss02/NexNotch/main";
-      flake = false;
-    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, lanzaboote, nexnotch, ... }:
+  outputs = { self, nixpkgs, nixpkgs-stable, lanzaboote, ... }:
     let
       system = "x86_64-linux";
-      unstable = import nixpkgs-unstable {
-        inherit system;
-        config.allowUnfree = true;
-      };
     in
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
-
-        specialArgs = {
-          inherit unstable nexnotch;
-        };
 
         modules = [
           lanzaboote.nixosModules.lanzaboote
@@ -39,4 +29,5 @@
         ];
       };
     };
-}   
+}
+

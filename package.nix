@@ -1,8 +1,8 @@
 
-{ pkgs, unstable, ... }:
+{ pkgs, ... }:
 
 {
-  environment.systemPackages = with unstable; [
+  environment.systemPackages = with pkgs; [
     # Browsers
     brave
 
