@@ -115,3 +115,7 @@ fi
 
 alias aur-apps='distrobox enter aur-apps'
 export ANI_CLI_SKIP_INTRO=1
+# NixOS configuration Git shortcut
+nixgit() {
+    sudo --preserve-env=SSH_AUTH_SOCK git -C /etc/nixos "$@"
+}
