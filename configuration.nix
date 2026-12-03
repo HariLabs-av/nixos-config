@@ -7,7 +7,6 @@
     ./security.nix
     ./github.nix
     ./net.nix
-    ./tlauncher-sandbox.nix
     ./cloudstream-desktop.nix
     ./niri_dms.nix
   ];
@@ -51,7 +50,7 @@
     LC_TIME = "en_IN";
   };
 
-  # GNOME / GDM
+  # NIRI / DMS
   # Dux Greeter
   services.displayManager.dux-greeter = {
     enable = true;
@@ -65,7 +64,12 @@
     layout = "us";
     variant = "";
   };
-
+  #polkit and pkexec
+  security.polkit = {
+    enable = true;
+    enablePkexecWrapper = true;
+    adminIdentities = [ "unix-user:l-av" ];
+  };
   # Printing
   services.printing.enable = true;
 
@@ -80,7 +84,20 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
+  # Laptop power management
+  services.power-profiles-daemon.enable = true;
+  services.upower.enable = true;
+  services.thermald.enable = true;
 
+  # Storage and removable devices
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
+
+  # Authentication and desktop integration
+  programs.dconf.enable = true;
+
+  # Firmware updates
+  services.fwupd.enable = true;
   # User
   users.users."l-av" = {
     isNormalUser = true;

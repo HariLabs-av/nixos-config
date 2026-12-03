@@ -12,18 +12,8 @@
     vscodium
 
     # Java / Python
-    jdk25
+    jdk27
     python3
-
-    # C / C++ toolchain
-    gcc
-    clang
-    clang-tools
-    gdb
-    cmake
-    ninja
-    pkg-config
-
     # Desktop applications
     resources
     ptyxis
@@ -37,7 +27,6 @@
     loupe
     papers
     file-roller
-    gnome-text-editor
     simple-scan
     snapshot
     gnome-characters
@@ -45,7 +34,6 @@
     gnome-logs
     gvfs
     # CLI utilities
-    alacritty
     ani-cli
     ani-skip
     fastfetch
@@ -66,12 +54,14 @@
     android-tools
     pavucontrol
     # Bitwarden Dankbar dependencies
-    bitwarden-cli
-    jq
     wl-clipboard
     libsecret
     gnome-keyring
     wtype
     brightnessctl
+    power-profiles-daemon
+    fwupd
+    valent
+    trayscale
    ];
 }
