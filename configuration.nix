@@ -11,7 +11,7 @@
     ./niri_dms.nix
     ./sticky.nix
     ./charge-config.nix
-  ];
+];
 
   #virt-mangager config (uncomment on enabling virtmanager)
  # myModules.virtManager = {
@@ -36,7 +36,7 @@
     enable = true;
     powerOnBoot = true;
   };
-
+  
   # Optional: GUI Bluetooth manager (useful alongside DMS)
   services.blueman.enable = true;
 
