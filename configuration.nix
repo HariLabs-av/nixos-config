@@ -10,6 +10,7 @@
     ./cloudstream-desktop.nix
     ./niri_dms.nix
     ./sticky.nix
+    ./charge-config.nix
   ];
 
   #virt-mangager config (uncomment on enabling virtmanager)
