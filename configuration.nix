@@ -12,6 +12,11 @@
     ./sticky.nix
   ];
 
+  #virt-mangager config (uncomment on enabling virtmanager)
+ # myModules.virtManager = {
+  #  enable = true;
+   # user = "l-av"; # <-- Replace with your NixOS username
+ # };
     # Secure Boot / Lanzaboote
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi.canTouchEfiVariables = true;
