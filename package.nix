@@ -1,11 +1,10 @@
-
 { pkgs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
     # Browsers
     brave
-
+    adw-gtk3 
     # IDEs
     intellij-idea
     pycharm
@@ -16,20 +15,17 @@
     python3
     # Desktop applications
     resources
-    ptyxis
+    ghostty
     vlc
     onlyoffice-desktopeditors
     ente-auth
     # GTK applications
-    nautilus
     gnome-disk-utility
     baobab
     loupe
-    papers
     file-roller
     simple-scan
     snapshot
-    gnome-characters
     gnome-font-viewer
     gnome-logs
     gvfs
@@ -53,16 +49,13 @@
     mpv
     android-tools
     pavucontrol
-    # Bitwarden Dankbar dependencies
     wl-clipboard
     libsecret
-    gnome-keyring
     wtype
     brightnessctl
-    power-profiles-daemon
     fwupd
     valent
     trayscale  
-    cargo 
+    xwayland-satellite
    ];
 }

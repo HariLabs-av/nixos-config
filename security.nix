@@ -1,7 +1,8 @@
-{ pkgs, ... }:
+
+{ config, pkgs, ... }:
 
 {
-  # TPM2 automatic unlock for the encrypted ROOT filesystem
+  # TPM2 automatic unlock for encrypted ROOT filesystem
   boot.initrd.luks.devices."luks-a2c2e4bb-3fcc-48ff-bada-e0033ccb347c" = {
     device = "/dev/disk/by-uuid/a2c2e4bb-3fcc-48ff-bada-e0033ccb347c";
 
@@ -21,18 +22,37 @@
     ];
   };
 
-  # Fingerprint authentication
-  services.fprintd.enable = true;
+  # Fingerprint daemon enabled, but not globally injected into every PAM service.
+  services.fprintd = {
+    enable = true;
+    enablePam = false;
+  };
 
-  # Allow fingerprint authentication for supported Polkit prompts
-  security.pam.services.polkit-1.fprintAuth = true;
+  security.pam.services = {
+    # DMS Greeter uses greetd -> login PAM.
+    login = {
+      fprintAuth = true;
 
-  # Keep sudo password authentication
-  security.pam.services.sudo.fprintAuth = false;
+      # Password before fingerprint.
+      rules.auth.fprintd.order =
+        config.security.pam.services.login.rules.auth.unix.order + 10;
+    };
+
+    # Polkit authentication.
+    "polkit-1" = {
+      fprintAuth = true;
+
+      # Password before fingerprint.
+      rules.auth.fprintd.order =
+        config.security.pam.services."polkit-1".rules.auth.unix.order + 10;
+    };
+
+    # Sudo: password only.
+    sudo.fprintAuth = false;
+  };
 
   # Secure Boot management tool
   environment.systemPackages = [
     pkgs.sbctl
   ];
 }
-

@@ -2,7 +2,7 @@
 
 let
   # Change this value to your desired max charge percentage (e.g., 60 or 80)
-  chargeLimit = "80";
+  chargeLimit = "85";
 in
 {
   systemd.services.asus-battery-threshold = {

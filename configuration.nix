@@ -5,20 +5,19 @@
     ./hardware-configuration.nix
     ./package.nix
     ./security.nix
-    ./github.nix
     ./net.nix
-    ./cloudstream-desktop.nix
     ./niri_dms.nix
     ./sticky.nix
+    ./dux-extra.nix
     ./charge-config.nix
 ];
 
   #virt-mangager config (uncomment on enabling virtmanager)
- # myModules.virtManager = {
-  #  enable = true;
-   # user = "l-av"; # <-- Replace with your NixOS username
+#  myModules.virtManager = {
+ #  enable = true;
+  #  user = "l-av";
  # };
-    # Secure Boot / Lanzaboote
+  # Secure Boot / Lanzaboote
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -36,11 +35,6 @@
     enable = true;
     powerOnBoot = true;
   };
-  
-  # Optional: GUI Bluetooth manager (useful alongside DMS)
-  services.blueman.enable = true;
-
-
   # Keep stable kernel initially
   boot.kernelPackages = pkgs.linuxPackages_latest;
   # Swap is already configured in hardware-configuration.nix
@@ -68,12 +62,10 @@
   # Dux Greeter
   services.displayManager.dux-greeter = {
     enable = true;
-
-  compositor.name = "niri";
-
+    compositor.name = "niri";
   # Copy your DMS appearance and settings to the greeter
-  configHome = "/home/l-av";
-};
+    configHome = "/home/l-av";
+  };
   services.xserver.xkb = {
     layout = "us";
     variant = "";
@@ -88,10 +80,7 @@
   services.printing.enable = true;
 
   # PipeWire
-  services.pulseaudio.enable = false;
-
   security.rtkit.enable = true;
-
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -122,7 +111,6 @@
       "wheel"
     ];
   };
-
   # Allow proprietary packages where needed
   nixpkgs.config.allowUnfree = true;
 
@@ -140,7 +128,7 @@
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 14d";
+    options = "--delete-older-than 7d";
   };
 
   # Keep system generations until manually cleaned
